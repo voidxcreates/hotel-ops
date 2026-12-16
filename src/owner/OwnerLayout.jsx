@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../auth';
 import ConfirmDialog from '../components/ConfirmDialog';
+import { Power } from './icons';
 import './owner.css';
+import './dashboard.css';
 
 const LINKS = [
   ['front-desk', 'Front desk'],
@@ -20,7 +22,7 @@ export default function OwnerLayout() {
     <div className="ow-shell">
       <aside className="ow-side">
         <div className="ow-brand">
-          <b>Hotel Ops</b>
+          <b>HOP Desk</b>
           <span>{user?.hotelName || 'Your hotel'}</span>
         </div>
         <nav className="ow-nav" aria-label="Owner menu">
@@ -30,10 +32,14 @@ export default function OwnerLayout() {
             </NavLink>
           ))}
         </nav>
-        <button className="ow-out" onClick={() => setAskOut(true)}>Sign out</button>
       </aside>
 
-      <main className="ow-main"><Outlet /></main>
+      <main className="ow-main">
+        <div className="ow-topbar">
+          <button className="ow-power" onClick={() => setAskOut(true)} aria-label="Sign out" title="Sign out"><Power /></button>
+        </div>
+        <Outlet />
+      </main>
 
       {askOut && (
         <ConfirmDialog title="Sign out?" confirmLabel="Sign out" onConfirm={logout} onCancel={() => setAskOut(false)}>
